@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="../../vendor/lenis.css?v=a3103726">
   <link rel="stylesheet" href="../../assets/css/main.css?v=9d054f1b">
   <link rel="stylesheet" href="../../assets/css/site.css?v=b31d8343">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=3df80406">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=3df80406">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=04acdfbb">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=04acdfbb">
   <link rel="icon" href="../../assets/img/logo.png">
   <link rel="apple-touch-icon" href="../../assets/img/logo.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Акционерное общество «Ямалгосснаб»","alternateName":"АО «Ямалгосснаб»","url":"https://yamalgs.ru","logo":"https://yamalgs.ru/assets/img/logo.png","email":"ygs@yamalgs.ru","telephone":"+73492231551","foundingDate":"2003","taxID":"8901038340","address":{"@type":"PostalAddress","postalCode":"629002","addressRegion":"Ямало-Ненецкий автономный округ","addressLocality":"Салехард","streetAddress":"ул. Республики, 128","addressCountry":"RU"},"contactPoint":[{"@type":"ContactPoint","telephone":"+73492231551","contactType":"customer service","areaServed":"RU","availableLanguage":"ru"},{"@type":"ContactPoint","telephone":"+73492233462","email":"kanchura@yamalgs.ru","contactType":"sales","areaServed":"RU","availableLanguage":"ru"}]}</script>
@@ -97,6 +97,39 @@
       </div>
     </section>
 
+    <div class="floes" aria-hidden="true"><svg id="floes" viewBox="0 0 2400 90" preserveAspectRatio="none"></svg></div>
+    <section class="dk" id="load" aria-labelledby="load-t">
+      <div class="wrap">
+        <div class="dk__h"><h2 class="sec-title" id="load-t">Что принимает причал</h2><p class="dk__lead">Выберите груз, и&nbsp;кран поставит его на баржу. Из выбранного сложится запрос на базу.</p></div>
+        <fieldset class="dk__cargo"><legend class="sr-only">Груз</legend>
+          <label class="dk__opt"><input type="radio" name="cargo" value="Тарно-штучные грузы" data-k="general" checked><span>Тарно-штучные грузы</span></label>
+          <label class="dk__opt"><input type="radio" name="cargo" value="Уголь, щебень (навалом)" data-k="bulk"><span>Уголь, щебень</span></label>
+          <label class="dk__opt"><input type="radio" name="cargo" value="Крупногабаритные и тяжёлые грузы" data-k="heavy"><span>Крупногабарит и&nbsp;тяжёлые грузы</span></label>
+        </fieldset>
+      </div>
+      <div class="dk__scene">
+        <svg id="dock" viewBox="-130 44 1460 530" role="img" aria-label="Схема погрузки у причала: портальный кран, груз и баржа"></svg>
+        <div class="dk__say"><p id="dkSay" aria-live="polite"></p><div class="dk__row"><span>На барже: <b id="dkCnt">0</b></span><button class="dk__more" id="dkMore" type="button">Ещё подъём</button></div></div>
+      </div>
+      <div class="dk__bill"><div class="wrap">
+        <fieldset><legend>Что сделать с&nbsp;грузом</legend><div class="dk__chips">
+          <label class="dk__opt"><input type="checkbox" name="svc" value="Выгрузка / погрузка" checked><span>Погрузка, выгрузка</span></label>
+          <label class="dk__opt"><input type="checkbox" name="svc" value="Хранение"><span>Хранение</span></label>
+          <label class="dk__opt"><input type="checkbox" name="svc" value="Подача и уборка вагонов"><span>Подача и&nbsp;уборка вагонов</span></label>
+          <label class="dk__opt"><input type="checkbox" name="svc" value="Спецтехника"><span>Спецтехника</span></label>
+        </div></fieldset>
+        <fieldset><legend>Как приходит груз и&nbsp;сколько</legend><div class="dk__route">
+          <div class="dk__chips">
+            <label class="dk__opt"><input type="checkbox" name="way" value="водным транспортом" checked><span>Водой</span></label>
+            <label class="dk__opt"><input type="checkbox" name="way" value="железной дорогой"><span>По железной дороге</span></label>
+            <label class="dk__opt"><input type="checkbox" name="way" value="автомобильным транспортом"><span>Автотранспортом</span></label>
+          </div>
+          <label class="dk__field"><span>Объём, тонн</span><input name="vol" inputmode="decimal" autocomplete="off"></label>
+        </div></fieldset>
+        <a class="btn btn--light" id="dkGo" href="#request">К&nbsp;запросу</a>
+        <div class="dk__sum"><dl id="dkSum"></dl></div>
+      </div></div>
+    </section>
     <section class="sec sec--dark">
       <div class="wrap">
         <div class="sec-head"><h2 class="sec-title">Схема базы</h2><p>Карта парка с&nbsp;зонированием. Нажмите на номер, чтобы узнать, что это за объект. Розовым выделены участки под передачу резидентам.</p></div>
@@ -230,6 +263,7 @@
   <script src="../../vendor/lenis.min.js?v=81fb34b5"></script>
   <script src="../../assets/js/config.js?v=cda09811"></script>
   <script src="../../assets/js/site.js?v=645d1f5a"></script>
-  <script src="../../assets/js/pages.js?v=fabd8111"></script>
+  <script src="../../assets/js/scenes.js?v=c830616c"></script>
+  <script src="../../assets/js/pages.js?v=f73beae0"></script>
 </body>
 </html>

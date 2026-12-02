@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../vendor/lenis.css?v=a3103726">
   <link rel="stylesheet" href="../../assets/css/main.css?v=9d054f1b">
   <link rel="stylesheet" href="../../assets/css/site.css?v=b31d8343">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=3df80406">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=04acdfbb">
   
   <link rel="icon" href="../../assets/img/logo.png">
   <link rel="apple-touch-icon" href="../../assets/img/logo.png">
@@ -98,6 +98,19 @@
         </div>
       </div>
     </section>
+    <section class="dk dk--heap" id="heap" aria-labelledby="heap-t">
+      <div class="wrap">
+        <div class="dk__h"><h2 class="sec-title" id="heap-t">Щебень и&nbsp;песок</h2><p class="dk__lead">Выберите материал&nbsp;— он ляжет в&nbsp;отвал. Выбранный материал подставится в&nbsp;запрос цены.</p></div>
+        <fieldset class="dk__cargo"><legend class="sr-only">Материал</legend>
+          <label class="dk__opt"><input type="radio" name="matPick" value="Щебень" checked><span>Щебень</span></label>
+          <label class="dk__opt"><input type="radio" name="matPick" value="Песок"><span>Песок</span></label>
+        </fieldset>
+      </div>
+      <div class="dk__scene dk__scene--heap">
+        <canvas id="heapCv" role="img" aria-label="Отвал инертного материала"></canvas>
+        <div class="dk__say"><p id="heapSay" aria-live="polite"></p><div class="dk__row"><span>Материал: <b id="heapMat">Щебень</b></span><a class="dk__more" id="heapGo" href="#request">К&nbsp;запросу</a></div></div>
+      </div>
+    </section>
     <section class="sec sec--dark" id="request">
       <div class="wrap two">
         <div data-reveal><h2 class="sec-title">Запросить цену</h2></div>
@@ -168,6 +181,7 @@
   <script src="../../vendor/lenis.min.js?v=81fb34b5"></script>
   <script src="../../assets/js/config.js?v=cda09811"></script>
   <script src="../../assets/js/site.js?v=645d1f5a"></script>
+  <script src="../../assets/js/scenes.js?v=c830616c"></script>
   
 </body>
 </html>

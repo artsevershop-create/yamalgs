@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../vendor/lenis.css?v=a3103726">
   <link rel="stylesheet" href="../../assets/css/main.css?v=9d054f1b">
   <link rel="stylesheet" href="../../assets/css/site.css?v=b31d8343">
-  <link rel="stylesheet" href="../../assets/css/pages.css?v=3df80406">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=04acdfbb">
   
   <link rel="icon" href="../../assets/img/logo.png">
   <link rel="apple-touch-icon" href="../../assets/img/logo.png">
@@ -113,6 +113,28 @@
         </div>
       </div>
     </section>
+    <section class="dk dk--fuel" id="pour" aria-labelledby="pour-t">
+      <div class="wrap">
+        <div class="dk__h"><h2 class="sec-title" id="pour-t">Налив и&nbsp;доставка</h2><p class="dk__lead">Выберите топливо и&nbsp;способ доставки&nbsp;— посмотрите, как его отгрузят. Выбранное топливо подставится в&nbsp;запрос цены.</p></div>
+        <fieldset class="dk__cargo"><legend class="sr-only">Топливо</legend>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="ДТ «А»" checked><span>ДТ «А»</span></label>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="ДТ «З»"><span>ДТ «З»</span></label>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="ДТ «Л»"><span>ДТ «Л»</span></label>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="ТС-1"><span>ТС-1</span></label>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="СГК"><span>СГК</span></label>
+          <label class="dk__opt"><input type="radio" name="fuelPick" value="Регуляр-92"><span>Регуляр-92</span></label>
+        </fieldset>
+        <fieldset class="dk__cargo dk__cargo--way"><legend class="sr-only">Доставка</legend>
+          <label class="dk__opt"><input type="radio" name="wayPick" value="Водным транспортом" data-v="ship" checked><span>Водным транспортом</span></label>
+          <label class="dk__opt"><input type="radio" name="wayPick" value="Железной дорогой" data-v="rail"><span>Железной дорогой</span></label>
+          <label class="dk__opt"><input type="radio" name="wayPick" value="Автотранспортом" data-v="truck"><span>Автотранспортом</span></label>
+        </fieldset>
+      </div>
+      <div class="dk__scene">
+        <svg id="pourSvg" viewBox="0 0 1200 440" role="img" aria-label="Схема налива: резервуары, трубопровод, шланг и транспорт"></svg>
+        <div class="dk__say"><p id="pourSay" aria-live="polite"></p><div class="dk__row"><span>Налито: <b id="pourPct">0</b>&nbsp;%</span><a class="dk__more" id="pourGo" href="#request">К&nbsp;запросу</a></div></div>
+      </div>
+    </section>
     <section class="sec" id="faq">
       <div class="wrap two">
         <div class="sticky" data-reveal><h2 class="sec-title">Вопросы и&nbsp;ответы</h2><p style="margin-top:16px;color:#4A5868;max-width:24em">Коротко о&nbsp;том, как купить нефтепродукты у&nbsp;АО&nbsp;«Ямалгосснаб».</p></div>
@@ -205,6 +227,7 @@
   <script src="../../vendor/lenis.min.js?v=81fb34b5"></script>
   <script src="../../assets/js/config.js?v=cda09811"></script>
   <script src="../../assets/js/site.js?v=645d1f5a"></script>
+  <script src="../../assets/js/scenes.js?v=c830616c"></script>
   
 </body>
 </html>
