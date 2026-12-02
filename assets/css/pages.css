@@ -326,3 +326,5 @@ html.a11y .lan__shadow { display: none; }
 html.a11y .dk__opt span, html.a11y .dk__opt:hover span { transition: none; }
 html.a11y .dk__lead, html.a11y .dk__row, html.a11y .dk__field, html.a11y .dk__sum dt { color: #000; }
 html.a11y .dk__bill .dk__field, html.a11y .dk__bill .dk__sum dt { color: #fff; }
+/* метки на схеме мелкие на вид, но область нажатия не меньше 40 px */
+.scheme__pt::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
