@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="../vendor/lenis.css?v=a3103726">
   <link rel="stylesheet" href="../assets/css/main.css?v=9d054f1b">
   <link rel="stylesheet" href="../assets/css/site.css?v=b31d8343">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=04acdfbb">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=04acdfbb">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=76de56b1">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=76de56b1">
   <link rel="icon" href="../assets/img/logo.png">
   <link rel="apple-touch-icon" href="../assets/img/logo.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Акционерное общество «Ямалгосснаб»","alternateName":"АО «Ямалгосснаб»","url":"https://yamalgs.ru","logo":"https://yamalgs.ru/assets/img/logo.png","email":"ygs@yamalgs.ru","telephone":"+73492231551","foundingDate":"2003","taxID":"8901038340","address":{"@type":"PostalAddress","postalCode":"629002","addressRegion":"Ямало-Ненецкий автономный округ","addressLocality":"Салехард","streetAddress":"ул. Республики, 128","addressCountry":"RU"},"contactPoint":[{"@type":"ContactPoint","telephone":"+73492231551","contactType":"customer service","areaServed":"RU","availableLanguage":"ru"},{"@type":"ContactPoint","telephone":"+73492233462","email":"kanchura@yamalgs.ru","contactType":"sales","areaServed":"RU","availableLanguage":"ru"}]}</script>
@@ -118,9 +118,43 @@
     <section class="sec" id="map">
       <div class="wrap">
         <div class="sec-head"><h2 class="sec-title">Карта парка</h2><p>План зонирования: участки под передачу резидентам, здания и&nbsp;сооружения в&nbsp;управлении парка, дороги и&nbsp;инженерные сети. Согласовано Администрацией Приуральского района (письмо №&nbsp;89-939/101-08-02/2678 от 14.08.2026).</p></div>
-        <figure class="parkmap" data-reveal="scale">
-          <a href="../files/park/karta-obskogo-prichala.webp" data-lightbox="parkmap"><img src="../files/park/karta-obskogo-prichala.webp" alt="Карта (план) регионального парка «Обской причал»: зона парка, участки под передачу резидентам, здания и сооружения, железные и автомобильные дороги, сети водо-, тепло-, газо- и электроснабжения" width="2862" height="2023" loading="lazy"></a>
-          <figcaption><span>Нажмите на карту, чтобы увеличить.</span> <a class="link" href="../files/park/karta-obskogo-prichala.pdf" target="_blank" rel="noopener">Открыть карту в&nbsp;PDF</a></figcaption>
+        <figure class="parkmap parkmap--scheme" data-reveal="scale">
+          <div class="pk">
+          <div class="scheme scheme--park" id="scheme" data-legend="off">
+            <img src="../files/park/park-scheme.webp" alt="Карта-схема парка «Обской причал»: граница регионального парка, участки под передачу резидентам, здания и сооружения под номерами 1–14, железные дороги и сети газоснабжения" width="2130" height="2359" loading="lazy">
+            <button class="scheme__pt" style="--x:29.15%;--y:51.18%" data-tip="Водозаборное устройство">1</button>
+            <button class="scheme__pt" style="--x:21.32%;--y:57.29%" data-tip="Здание дизельной электростанции">2</button>
+            <button class="scheme__pt" style="--x:18.63%;--y:60.83%" data-tip="Контрольно-пропускной пункт">3</button>
+            <button class="scheme__pt" style="--x:16.28%;--y:63.05%" data-tip="Административно-бытовое здание">4</button>
+            <button class="scheme__pt" style="--x:16.52%;--y:70.26%" data-tip="Пожарное депо">5</button>
+            <button class="scheme__pt" style="--x:18.53%;--y:74.22%" data-tip="Ремонтно-механическая мастерская">6</button>
+            <button class="scheme__pt" style="--x:17.43%;--y:76.06%" data-tip="Здание котельной — собственная котельная, теплоснабжение объектов парка (до 2,2 Гкал/ч)">7</button>
+            <button class="scheme__pt" style="--x:22.86%;--y:77.90%" data-tip="Тёплый склад">8</button>
+            <button class="scheme__pt" style="--x:29.58%;--y:65.75%" data-tip="Ангар">9</button>
+            <button class="scheme__pt" style="--x:27.13%;--y:79.84%" data-tip="Холодный склад">10</button>
+            <button class="scheme__pt" style="--x:28.81%;--y:82.89%" data-tip="Склад на 1 300 т">11</button>
+            <button class="scheme__pt" style="--x:51.19%;--y:79.63%" data-tip="Склад окружного резерва">12</button>
+            <button class="scheme__pt" style="--x:34.33%;--y:90.52%" data-tip="Склад для плавсредств">13</button>
+            <button class="scheme__pt" style="--x:16.76%;--y:72.59%" data-tip="ГРПБ — газорегуляторный пункт блочный: собственное газоснабжение парка (до 1 756 м³/ч)">14</button>
+            <button class="scheme__pt scheme__pt--zone" style="--x:58%;--y:59%" data-tip="Участки под размещение резидентов (кадастровые номера 89:09:040101:504, :61 и :330 на карте). Подробнее — в разделе «Земельные участки» промышленного парка.">Р</button>
+            <button class="scheme__pt scheme__pt--res" style="--x:52.3%;--y:10.75%" data-tip="Резидент: ООО «ВИТА»">1*</button>
+            <button class="scheme__pt scheme__pt--res" style="--x:14.5%;--y:70%" data-tip="Резидент: ООО «ТехноЯмал»">2*</button>
+            <button class="scheme__pt scheme__pt--res" style="--x:14.7%;--y:73.5%" data-tip="Резидент: ООО «УЛС Ямал»">3*</button>
+            <div class="scheme__tip" id="schemeTip" hidden></div>
+          </div>
+          <div class="pk__side">
+            <p class="pk__hint">Нажмите на номер, чтобы узнать, что это за объект.</p>
+            <ul class="pk__legend">
+              <li><i class="pk__sw pk__sw--zone"></i>Зона регионального парка</li>
+              <li><i class="pk__sw pk__sw--plot"></i>Участки под передачу резидентам</li>
+              <li><i class="pk__sw pk__sw--bld"></i>Здания, сооружения, строения в&nbsp;управлении парка</li>
+              <li><i class="pk__sw pk__sw--rail"></i>Железные дороги</li>
+              <li><i class="pk__sw pk__sw--gas"></i>Сети газоснабжения, участок резидента 1*</li>
+            </ul>
+            <p class="pk__note">Схема по официальной карте (плану) регионального парка, согласованной Администрацией Приуральского района: письмо №&nbsp;89-939/101-08-02/2678 от 14.08.2026.</p>
+            <p class="pk__links"><a class="link link--light" href="../files/park/karta-obskogo-prichala.webp" data-lightbox="parkmap">Официальная карта</a> <a class="link link--light" href="../files/park/karta-obskogo-prichala.pdf" target="_blank" rel="noopener">Карта в&nbsp;PDF</a></p>
+          </div>
+          </div>
         </figure>
         <div class="two parkmap__lists">
           <div data-reveal>
@@ -475,8 +509,8 @@
   <script src="../vendor/lenis.min.js?v=81fb34b5"></script>
   <script src="../assets/js/config.js?v=cda09811"></script>
   <script src="../assets/js/site.js?v=645d1f5a"></script>
-  <script src="../assets/js/scenes.js?v=c830616c"></script>
-  <script src="../assets/js/pages.js?v=f73beae0"></script>
+  <script src="../assets/js/scenes.js?v=3ffacf5b"></script>
+  <script src="../assets/js/pages.js?v=75e72f42"></script>
   <script src="../assets/js/calc.js?v=209ced45"></script>
 </body>
 </html>

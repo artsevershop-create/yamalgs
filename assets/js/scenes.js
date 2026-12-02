@@ -152,7 +152,7 @@
     $('heapGo').addEventListener('click', () => { const s = document.querySelector('#request select[name="product"]'); if (s) s.value = mat; });
   }
 
-  // ---------- лента реки: танкер с баржей идёт по Оби, течение и льдины
+  // ---------- лента реки: танкер и состав «Омтранснефтепродукта» идут по Оби, течение и льдины
   const rv = $('riverSvg');
   if (rv) {
     const r = rnd(11);
@@ -160,19 +160,52 @@
     for (let i = 0; i < 52; i++) { const x = (i % 26) * 61.5 + r() * 40 + (i >= 26 ? 1600 : 0), y = 92 + r() * 80, k = 6 + r() * 16, p = []; for (let j = 0; j < 6; j++) { const a = j / 6 * 6.283 + r() * .5; p.push(f1(x + Math.cos(a) * k) + ',' + f1(y + Math.sin(a) * k * .3)); } ice += '<polygon points="' + p.join(' ') + '" fill="#DCE8EA" opacity="' + (.35 + r() * .4).toFixed(2) + '"/>'; }
     let rip = ''; for (let i = 0; i < 60; i++) { const x = r() * 3200, y = 90 + r() * 90; rip += '<path d="M' + f1(x) + ' ' + f1(y) + 'q8-5 16 0t16 0"/>'; }
     const bank = (y0, dir) => { let d = 'M0 ' + y0; for (let x = 0; x <= 1600; x += 40) d += 'L' + x + ' ' + f1(y0 + dir * (6 + Math.sin(x / 90) * 6 + r() * 5)); return d + 'L1600 ' + (dir < 0 ? 0 : 260) + 'L0 ' + (dir < 0 ? 0 : 260) + 'Z'; };
+    // суда АО «Омтранснефтепродукт» по данным флота с omtnp.ru (длина, высота борта, осадка в метрах), силуэты как на их чертежах;
+    // цвета фирменные: корпус #243855, красный #c8372d. По высоте корпус растянут, иначе судно читается как линия.
+    const S = 4.2, VZ = 2.2, k = S / 10, HULL = '#243855', RED = '#c8372d', WHITE = '#F6F8F8', GREY = '#9AA8B6', LINE = '#7f919b';
+    const sz = (L, board, draft) => { const T = draft * S * VZ; return { W: L * S, y0: -(board * S * VZ - T), yk: T }; };
+    const box = (x, y, w, h, fill, line) => '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" fill="' + fill + '"' + (line ? ' stroke="' + LINE + '" stroke-width=".8"' : '') + '/>';
+    const ln = (d, c = GREY, w = 1.2) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+    function tanker375() { // самоходное нефтеналивное, проект 375: 85,13 м, борт 2,8 м, осадка 2,1 м
+      const { W, y0, yk } = sz(85.13, 2.8, 2.1), sx = W * .02, sw = W * .15;
+      let o = '<path d="M0 ' + f1(y0 + 4 * k) + 'L' + f1(W * .9) + ' ' + f1(y0) + 'L' + f1(W) + ' ' + f1(y0 - 10 * k) + 'L' + f1(W - 3.2 * S) + ' ' + f1(yk) + 'H' + f1(1.8 * S) + 'L0 ' + f1(y0 + 12 * k) + 'Z" fill="' + HULL + '"/>';
+      o += box(W * .01, -2.4, W * .93, 2.4, RED);
+      o += ln('M' + f1(W * .2) + ' ' + f1(y0 - 8 * k) + 'H' + f1(W * .94));
+      for (let i = 0; i < 7; i++) o += box(W * (.22 + i * .1), y0 - 6 * k, W * .04, 6 * k, GREY);
+      o += box(sx, y0 - 26 * k, sw, 26 * k, WHITE, 1) + box(sx + sw * .1, y0 - 50 * k, sw * .8, 24 * k, WHITE, 1) + box(sx + sw * .05, y0 - 72 * k, sw * .95, 22 * k, WHITE, 1);
+      o += box(sx + sw * .14, y0 - 66 * k, sw * .78, 7 * k, '#254a5c') + box(sx + sw * .62, y0 - 44 * k, sw * .2, 16 * k, RED);
+      o += ln('M' + f1(sx + sw * .5) + ' ' + f1(y0 - 72 * k) + 'V' + f1(y0 - 110 * k) + 'M' + f1(sx + sw * .3) + ' ' + f1(y0 - 96 * k) + 'H' + f1(sx + sw * .7), LINE);
+      o += ln('M' + f1(W * .97) + ' ' + f1(y0 - 10 * k) + 'V' + f1(y0 - 46 * k), LINE);
+      return o;
+    }
+    function convoy() { // толкач проекта 1741 А (33,9 м) и нефтеналивная баржа проекта 81371 (71,8 м, 1 599 т)
+      const p = sz(33.9, 2.7, 1.5), b = sz(71.8, 2.0, 1.7), a = p.W * .28, e = p.W * .72, D = p.yk - p.y0;
+      let o = '<path d="M0 ' + f1(p.y0 + 6 * k) + 'L' + f1(p.W * .2) + ' ' + f1(p.y0) + 'H' + f1(p.W) + 'V' + f1(p.yk - 4 * k) + 'L' + f1(p.W - S) + ' ' + f1(p.yk) + 'H' + f1(2 * S) + 'L0 ' + f1(p.y0 + D * .55) + 'Z" fill="' + HULL + '"/>';
+      o += box(p.W * .02, -2.4, p.W * .96, 2.4, RED);
+      o += box(a, p.y0 - 24 * k, e - a, 24 * k, WHITE, 1) + box(a + (e - a) * .3, p.y0 - 50 * k, (e - a) * .65, 26 * k, WHITE, 1);
+      o += box(a + (e - a) * .34, p.y0 - 46 * k, (e - a) * .55, 7 * k, '#254a5c') + box(a + (e - a) * .12, p.y0 - 44 * k, (e - a) * .12, 20 * k, RED);
+      o += ln('M' + f1(a + (e - a) * .6) + ' ' + f1(p.y0 - 50 * k) + 'V' + f1(p.y0 - 100 * k) + 'M' + f1(a + (e - a) * .45) + ' ' + f1(p.y0 - 84 * k) + 'H' + f1(a + (e - a) * .75), LINE);
+      const x = p.W + .6;
+      o += '<path d="M' + f1(x) + ' ' + f1(b.y0) + 'H' + f1(x + b.W) + 'L' + f1(x + b.W - 2.6 * S) + ' ' + f1(b.yk) + 'H' + f1(x + 2.6 * S) + 'Z" fill="' + HULL + '"/>';
+      o += box(x + b.W * .02, -2.4, b.W * .95, 2.4, RED) + box(x + b.W * .06, b.y0 - 7 * k, b.W * .88, 7 * k, '#3A4E6B');
+      for (let i = 0; i < 6; i++) o += box(x + b.W * (.12 + i * .14), b.y0 - 15 * k, b.W * .05, 8 * k, GREY);
+      o += ln('M' + f1(x + b.W * .04) + ' ' + f1(b.y0 - 18 * k) + 'H' + f1(x + b.W * .96));
+      return o;
+    }
     rv.innerHTML =
       '<defs><linearGradient id="rvW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6A9A"/><stop offset="1" stop-color="#18304F"/></linearGradient></defs>' +
       '<rect width="1600" height="260" fill="url(#rvW)"/>' +
       '<g id="rvRip" fill="none" stroke="#BFDADA" stroke-width="1.6" stroke-linecap="round" opacity=".45">' + rip + '</g>' +
       '<g id="rvIce">' + ice + '</g>' +
-      '<g id="rvBoat"><path d="M0 120H230L214 152H14Z" fill="#7a2a20"/><path d="M0 120h230l-3 7H3Z" fill="#33414A"/><path d="M234 118H352L340 156H246Z" fill="#1F2B36"/><path d="M262 118V88h66v30ZM272 88V68h40v20Z" fill="#F6F8F8" stroke="#7f919b" stroke-width="1.5"/><path d="M278 72h28v10h-28z" fill="#254a5c"/><path d="M332 104h10v14h-10z" fill="#C8261B"/></g>' +
+      '<g id="rvTanker">' + tanker375() + '</g><g id="rvConvoy">' + convoy() + '</g>' +
       '<path d="' + bank(62, -1) + '" fill="#22344F"/><path d="' + bank(200, 1) + '" fill="#22344F"/>' +
       '<path d="M0 64Q400 54 800 66T1600 62" fill="none" stroke="#E7EEED" stroke-width="3" opacity=".6"/><path d="M0 198Q400 208 800 196T1600 200" fill="none" stroke="#E7EEED" stroke-width="3" opacity=".6"/>';
     live(rv, t => {
       $('rvRip').setAttribute('transform', 'translate(' + f1((t / 40) % 1600 - 1600) + ' 0)'); // течение вправо, набор вдвое шире ленты
       $('rvIce').setAttribute('transform', 'translate(' + f1((t / 90) % 1600 - 1600) + ' 0)');
-      const x = -380 + (t / 30) % 2000;
-      $('rvBoat').setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(Math.sin(t / 900) * 1.5) + ')');
+      // танкер идёт дальним ходом, состав с толкачом — ближе к берегу и медленнее
+      $('rvTanker').setAttribute('transform', 'translate(' + f1(-380 + (t / 26 + 710) % 2400) + ' ' + f1(122 + Math.sin(t / 900) * 1.2) + ')');
+      $('rvConvoy').setAttribute('transform', 'translate(' + f1(-480 + (t / 38 + 1300) % 2560) + ' ' + f1(176 + Math.sin(t / 1100 + 1) * 1.2) + ')');
     });
   }
 })();
